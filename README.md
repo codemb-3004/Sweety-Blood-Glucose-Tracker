@@ -32,3 +32,15 @@ Sweety is a web application that helps diabetes patients record their daily bloo
 
 The application uses a dedicated database role with limited permissions. Database credentials are kept private.
 
+## Backend Setup
+
+1. Navigate to the `backend` folder.
+2. Install dependencies using `npm ci`.
+3. Copy `.env.example` to `.env`.
+4. Configure your database credentials.
+5. Start the server using `npm run dev`.
+
+The API runs on port 3000 by default.
+
+Health check: `GET /api/health`
+

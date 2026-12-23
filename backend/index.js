@@ -1,17 +1,29 @@
 const express = require('express');
+const pool=require("./db");
 
 const app = express();
-const PORT=3000;
+const PORT=Number(process.env.PORT)||3000;
 
 app.get("/", (req, res) => {
     res.send("Sweety API is running!");
 });
 
-app.get("/api/health", (req, res)=> {
-    res.status(200).json({
-        status:"ok",
-        message:"API is running"
-    });
+app.get("/api/health", async (req, res)=> {
+    try{
+        await pool.query("SELECT 1");
+
+        res.status(200).json({
+            status:"ok",
+            message:"API and database are running"
+        });
+    }
+    catch(error){
+        console.error("Database connection failed:",error.message);
+        res.status(503).json({
+            status:"error",
+            message:"Database Unavailable"
+        });
+    }
 });
 
 app.listen(PORT, () => {
