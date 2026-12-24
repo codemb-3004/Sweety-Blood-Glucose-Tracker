@@ -56,7 +56,7 @@ router.post("/", async (req, res) => {
             }
 
             return res.status(409).json({
-                message: `You already have an ${slotLabels[timeSlot]} reading for this date.`
+                message: duplicateMessage(timeSlot)
             });
         }
 
