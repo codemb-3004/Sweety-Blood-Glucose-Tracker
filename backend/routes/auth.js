@@ -1,6 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("../db");
+const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
 
@@ -74,6 +75,113 @@ router.post("/register", async (req, res) => {
             message: "Could not register. Please try again."
         });
     }
+});
+
+router.post("/login", async (req, res) => {
+    const { email, password } = req.body || {};
+
+    if (typeof email !== "string" || !email.trim() ||
+        typeof password !== "string" || !password) {
+        return res.status(400).json({
+            message: "Please enter your email and password."
+        });
+    }
+
+    if (Buffer.byteLength(password, "utf8") > 72) {
+        return res.status(401).json({
+            message: "Invalid email or password."
+        });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    try {
+        const result = await pool.query(
+            "SELECT id, name, email, password_hash FROM users WHERE email = $1",
+            [normalizedEmail]
+        );
+
+        const user = result.rows[0];
+        const passwordMatches = user && await bcrypt.compare(password, user.password_hash);
+
+        if (!passwordMatches) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        req.session.regenerate((error) => {
+    if (error) {
+        return res.status(500).json({
+            message: "Could not start a session. Please try again."
+        });
+    }
+
+    req.session.userId = user.id;
+
+    req.session.save((error) => {
+        if (error) {
+            return res.status(500).json({
+                message: "Could not save the session. Please try again."
+            });
+        }
+
+        res.status(200).json({
+            message: "Login successful.",
+            user: {
+                id: user.id,
+                name: user.name,
+                email: user.email
+            }
+        });
+    });
+});
+    } catch (error) {
+        console.error("Login failed:", error.code);
+        res.status(500).json({
+            message: "Could not log in. Please try again."
+        });
+    }
+});
+
+router.get("/me", requireAuth, async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT id, name, email FROM users WHERE id = $1",
+            [req.session.userId]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({
+                message: "Please log in again."
+            });
+        }
+
+        res.json({ user: result.rows[0] });
+    } catch (error) {
+        console.error("Could not load user:", error.code);
+        res.status(500).json({
+            message: "Could not load your account."
+        });
+    }
+});
+
+router.post("/logout", requireAuth, (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).json({
+                message: "Could not log out. Please try again."
+            });
+        }
+
+        res.clearCookie("sweety.sid", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production"
+        });
+
+        res.json({ message: "Logged out successfully." });
+    });
 });
 
 module.exports = router;

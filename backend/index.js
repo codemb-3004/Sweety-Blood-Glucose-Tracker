@@ -1,9 +1,24 @@
 const express = require('express');
 const pool=require("./db");
 const authRoutes=require("./routes/auth");
+const session = require("express-session");
+const PgStore = require("connect-pg-simple")(session);
 
 const app = express();
 app.use(express.json({limit:"10kb"}));
+app.use(session({
+    name: "sweety.sid",
+    store: new PgStore({ pool }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 60 * 60 * 1000
+    }
+}));
 app.use("/api/auth", authRoutes);
 const PORT=Number(process.env.PORT)||3000;
 
