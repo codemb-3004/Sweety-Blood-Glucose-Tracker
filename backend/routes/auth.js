@@ -1,11 +1,22 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
+const { rateLimit } = require("express-rate-limit");
 const pool = require("../db");
 const requireAuth = require("../middleware/requireAuth");
 
 const router = express.Router();
 
-router.post("/register", async (req, res) => {
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        message: "Too many login or sign-up attempts. Please try again later."
+    }
+});
+
+router.post("/register", authLimiter, async (req, res) => {
     const { name, email, password } = req.body || {};
 
     if (typeof name !== "string" || !name.trim()) {
@@ -77,7 +88,7 @@ router.post("/register", async (req, res) => {
     }
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", authLimiter, async (req, res) => {
     const { email, password } = req.body || {};
 
     if (typeof email !== "string" || !email.trim() ||
@@ -111,31 +122,31 @@ router.post("/login", async (req, res) => {
         }
 
         req.session.regenerate((error) => {
-    if (error) {
-        return res.status(500).json({
-            message: "Could not start a session. Please try again."
-        });
-    }
-
-    req.session.userId = user.id;
-
-    req.session.save((error) => {
-        if (error) {
-            return res.status(500).json({
-                message: "Could not save the session. Please try again."
-            });
-        }
-
-        res.status(200).json({
-            message: "Login successful.",
-            user: {
-                id: user.id,
-                name: user.name,
-                email: user.email
+            if (error) {
+                return res.status(500).json({
+                    message: "Could not start a session. Please try again."
+                });
             }
+
+            req.session.userId = user.id;
+
+            req.session.save((error) => {
+                if (error) {
+                    return res.status(500).json({
+                        message: "Could not save the session. Please try again."
+                    });
+                }
+
+                res.status(200).json({
+                    message: "Login successful.",
+                    user: {
+                        id: user.id,
+                        name: user.name,
+                        email: user.email
+                    }
+                });
+            });
         });
-    });
-});
     } catch (error) {
         console.error("Login failed:", error.code);
         res.status(500).json({
