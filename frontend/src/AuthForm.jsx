@@ -4,6 +4,8 @@ function AuthForm({ onLogin }) {
     const [isSigningUp, setIsSigningUp] = useState(false)
     const [message, setMessage] = useState('')
     const [busy, setBusy] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
+    const passwordAction = showPassword ? 'Hide password' : 'Show password'
 
     async function handleSubmit(event) {
         event.preventDefault()
@@ -11,6 +13,7 @@ function AuthForm({ onLogin }) {
         const fields = Object.fromEntries(new FormData(event.currentTarget))
         const endpoint = isSigningUp ? 'register' : 'login'
 
+        setShowPassword(false)
         setBusy(true)
         setMessage('')
 
@@ -58,27 +61,52 @@ function AuthForm({ onLogin }) {
                     <input name="email" type="email" autoComplete="email" required />
                 </label>
 
-                <label>
-                    Password
+                <div className="password-field">
+                    <label htmlFor="password">Password</label>
                     <input
+                        id="password"
                         name="password"
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         autoComplete={isSigningUp ? 'new-password' : 'current-password'}
                         required
                     />
-                </label>
+                    <button
+                        type="button"
+                        className="password-toggle"
+                        aria-label={passwordAction}
+                        title={passwordAction}
+                        aria-controls="password"
+                        onClick={() => setShowPassword(!showPassword)}
+                    >
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 12C5 7 8 5 12 5s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                            {showPassword && <path d="M3 3l18 18" />}
+                        </svg>
+                    </button>
+                </div>
 
                 <button type="submit" disabled={busy}>
                     {isSigningUp ? 'Sign up' : 'Log in'}
                 </button>
             </form>
 
-            <p role="status">{message}</p>
+            {message && <p role="status">{message}</p>}
 
             <button
                 type="button"
                 disabled={busy}
                 onClick={() => {
+                    setShowPassword(false)
                     setMessage('')
                     setIsSigningUp(!isSigningUp)
                 }}

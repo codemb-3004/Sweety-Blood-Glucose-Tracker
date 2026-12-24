@@ -1,7 +1,7 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #193b36;
-  background: #f3f7f5;
+  color: #263849;
+  background: #f6f7f9;
 }
 
 * {
@@ -29,12 +29,12 @@ button {
   border: 0;
   border-radius: 8px;
   padding: 0.75rem 1rem;
-  background: #146653;
+  background: #265b89;
   color: white;
 }
 
 button:hover {
-  background: #0e5041;
+  background: #194468;
 }
 
 .auth-panel {
@@ -42,8 +42,8 @@ button:hover {
   margin: 2rem auto;
   padding: 1.5rem;
   background: white;
-  border: 1px solid #d8e5df;
-  border-radius: 16px;
+  border: 1px solid #d9e0e7;
+  border-radius: 10px;
 }
 
 .auth-panel h2 {
@@ -66,7 +66,7 @@ select {
   width: 100%;
   min-width: 0;
   padding: 0.75rem;
-  border: 1px solid #a8bdb5;
+  border: 1px solid #8999a8;
   border-radius: 8px;
   background: white;
   color: inherit;
@@ -75,14 +75,44 @@ select {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
-  outline: 3px solid #399c82;
+  outline: 3px solid #347abd;
   outline-offset: 3px;
+}
+
+.password-field {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.password-field input {
+  height: 46px;
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #516579;
+  background: transparent;
+}
+
+.password-toggle:hover {
+  color: #265b89;
+  background: #e9f0f7;
 }
 
 .auth-panel > button {
   width: 100%;
+  margin-top: 0.75rem;
   background: transparent;
-  color: #146653;
+  color: #265b89;
 }
 
 .auth-panel > button:hover {
@@ -124,15 +154,15 @@ button:disabled {
 .row-actions button,
 .reading-form button[type="button"] {
   background: transparent;
-  color: #146653;
-  border: 1px solid #b6d2c8;
+  color: #265b89;
+  border: 1px solid #b1c2d3;
   white-space: nowrap;
 }
 
 .account button:hover,
 .row-actions button:hover,
 .reading-form button[type="button"]:hover {
-  background: #e6f2ec;
+  background: #e9f0f7;
 }
 
 .dashboard {
@@ -149,8 +179,8 @@ button:disabled {
 .report-card,
 .readings-table {
   background: white;
-  border: 1px solid #d8e5df;
-  border-radius: 14px;
+  border: 1px solid #d9e0e7;
+  border-radius: 10px;
 }
 
 .reading-form,
@@ -199,7 +229,7 @@ button:disabled {
 
 .report-card p {
   margin: 0.4rem 0 0;
-  color: #4d6760;
+  color: #516579;
   font-size: 0.9rem;
 }
 
@@ -209,7 +239,7 @@ button:disabled {
   gap: 0.625rem;
   margin: 1rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid #e1ebe6;
+  border-top: 1px solid #e0e6ec;
 }
 
 .report-card dd {
@@ -237,12 +267,12 @@ button:disabled {
 }
 
 .readings-table th {
-  color: #4d6760;
+  color: #516579;
   font-size: 0.9rem;
 }
 
 .readings-table td {
-  border-top: 1px solid #e1ebe6;
+  border-top: 1px solid #e0e6ec;
 }
 
 .readings-table th:last-child {

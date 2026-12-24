@@ -68,7 +68,7 @@ function App() {
         <h1>Sweety</h1>
         {user && (
           <div className="account">
-            <p>Welcome, {user.name}!</p>
+            <p>Hi, {user.name}!</p>
             <button onClick={handleLogout} disabled={loggingOut}>
               {loggingOut ? 'Logging out…' : 'Log out'}
             </button>

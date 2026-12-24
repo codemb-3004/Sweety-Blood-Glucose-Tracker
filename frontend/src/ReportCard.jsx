@@ -15,7 +15,7 @@ function ReportCard({ title, report }) {
       <p>{start === end ? start : `${start} – ${end}`}</p>
 
       {report.count === 0 ? (
-        <p>No readings recorded for this period yet.</p>
+        <p>No readings for this period.</p>
       ) : (
         <dl>
           <dt>Readings</dt>
