@@ -1,7 +1,10 @@
 const express = require('express');
 const pool=require("./db");
+const authRoutes=require("./routes/auth");
 
 const app = express();
+app.use(express.json({limit:"10kb"}));
+app.use("/api/auth", authRoutes);
 const PORT=Number(process.env.PORT)||3000;
 
 app.get("/", (req, res) => {
