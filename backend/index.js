@@ -1,6 +1,7 @@
 const express = require('express');
 const pool=require("./db");
 const authRoutes=require("./routes/auth");
+const readingRoutes = require("./routes/readings");
 const session = require("express-session");
 const PgStore = require("connect-pg-simple")(session);
 
@@ -20,6 +21,7 @@ app.use(session({
     }
 }));
 app.use("/api/auth", authRoutes);
+app.use("/api/readings", readingRoutes);
 const PORT=Number(process.env.PORT)||3000;
 
 app.get("/", (req, res) => {
