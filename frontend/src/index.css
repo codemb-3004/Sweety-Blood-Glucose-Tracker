@@ -35,3 +35,60 @@ button {
 button:hover {
   background: #0e5041;
 }
+
+.auth-panel {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #d8e5df;
+  border-radius: 16px;
+}
+
+.auth-panel h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #a8bdb5;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #399c82;
+  outline-offset: 3px;
+}
+
+.auth-panel > button {
+  width: 100%;
+  background: transparent;
+  color: #146653;
+}
+
+.auth-panel > button:hover {
+  text-decoration: underline;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
