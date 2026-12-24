@@ -49,7 +49,11 @@ function ReadingForm({ date, today, editing, saving, onSaving, onCancel, onSaved
   }
 
   return (
-    <form className="reading-form" onSubmit={handleSubmit} noValidate>
+    <form
+      className={editing ? 'reading-form editing' : 'reading-form'}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <h2>{editing ? 'Edit reading' : 'Add a reading'}</h2>
 
       {editing && (

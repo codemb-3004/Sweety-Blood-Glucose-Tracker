@@ -64,19 +64,25 @@ function App() {
 
   return (
     <main>
-      <h1>Sweety</h1>
+      <header className="page-header">
+        <h1>Sweety</h1>
+        {user && (
+          <div className="account">
+            <p>Welcome, {user.name}!</p>
+            <button onClick={handleLogout} disabled={loggingOut}>
+              {loggingOut ? 'Logging out…' : 'Log out'}
+            </button>
+          </div>
+        )}
+      </header>
       {checkingSession ? (
         <p role="status">Checking your session…</p>
       ) : error ? (
         <p role="alert">{error}</p>
       ) : user ? (
         <>
-          <p>Welcome, {user.name}!</p>
-          <Dashboard />
-          <button onClick={handleLogout} disabled={loggingOut}>
-            {loggingOut ? 'Logging out…' : 'Log out'}
-          </button>
           {logoutError && <p role="alert">{logoutError}</p>}
+          <Dashboard />
         </>
       ) : (
         <AuthForm onLogin={setUser} />

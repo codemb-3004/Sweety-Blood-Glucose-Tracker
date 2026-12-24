@@ -99,8 +99,8 @@ function Dashboard() {
     }
 
     return (
-        <section>
-            <label>
+        <section className="dashboard">
+            <label className="date-picker">
                 Reading date
                 <input
                     type="date"
@@ -158,24 +158,26 @@ function Dashboard() {
                                 <td>{slotLabels[reading.timeSlot]}</td>
                                 <td>{reading.value}</td>
                                 <td>
-                                    <button
-                                        type="button"
-                                        disabled={saving}
-                                        onClick={() => {
-                                            setNotice('')
-                                            setEditing(reading)
-                                        }}
-                                    >
-                                        Edit
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="delete-reading"
-                                        disabled={saving || Boolean(editing)}
-                                        onClick={() => handleDelete(reading)}
-                                    >
-                                        Delete
-                                    </button>
+                                    <div className="row-actions">
+                                        <button
+                                            type="button"
+                                            disabled={saving}
+                                            onClick={() => {
+                                                setNotice('')
+                                                setEditing(reading)
+                                            }}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="delete-reading"
+                                            disabled={saving || Boolean(editing)}
+                                            onClick={() => handleDelete(reading)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         ))}
