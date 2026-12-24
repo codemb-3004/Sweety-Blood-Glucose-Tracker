@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import AuthForm from './AuthForm'
+import AuthForm from './AuthForm.jsx'
+import Dashboard from './Dashboard.jsx'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -71,6 +72,7 @@ function App() {
       ) : user ? (
         <>
           <p>Welcome, {user.name}!</p>
+          <Dashboard />
           <button onClick={handleLogout} disabled={loggingOut}>
             {loggingOut ? 'Logging out…' : 'Log out'}
           </button>
